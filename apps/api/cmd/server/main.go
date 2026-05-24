@@ -16,6 +16,7 @@ import (
 	"github.com/gilraku/ecp/api/internal/authz"
 	"github.com/gilraku/ecp/api/internal/inspection"
 	"github.com/gilraku/ecp/api/internal/masterdata"
+	"github.com/gilraku/ecp/api/internal/submission"
 	"github.com/gilraku/ecp/api/pkg/config"
 	"github.com/gilraku/ecp/api/pkg/database"
 	"github.com/gilraku/ecp/api/pkg/logger"
@@ -67,6 +68,11 @@ func main() {
 	auth.RegisterRoutes(v1, authHandler, authSvc)
 	masterdata.RegisterRoutes(v1, mdHandler, authSvc)
 	inspection.RegisterRoutes(v1, inspHandler, authSvc)
+
+	submRepo := submission.NewRepository(db)
+	submSvc := submission.NewService(submRepo, authzSvc, auditLog)
+	submHandler := submission.NewHandler(submSvc)
+	submission.RegisterRoutes(v1, submHandler, authSvc)
 
 	srv := &http.Server{
 		Addr:         fmt.Sprintf(":%s", cfg.Port),
