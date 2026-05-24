@@ -20,9 +20,6 @@ const ICON_MAP: Record<string, LucideIcon> = {
   History,
 };
 
-// Placeholder: role will come from session in F3/F4
-const PLACEHOLDER_ROLE: UserRole = "ADMIN";
-
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = ICON_MAP[item.icon] ?? LayoutDashboard;
   return (
@@ -41,9 +38,13 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   );
 }
 
-export function Sidebar() {
+interface SidebarProps {
+  role: UserRole;
+}
+
+export function Sidebar({ role }: SidebarProps) {
   const pathname = usePathname();
-  const items = NAV_BY_ROLE[PLACEHOLDER_ROLE];
+  const items = NAV_BY_ROLE[role] ?? NAV_BY_ROLE["PIC"];
 
   return (
     <aside className="flex w-56 shrink-0 flex-col border-r bg-card">
